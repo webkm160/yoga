@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>સરદાર બાગ</title>
+  <title>સરદાર બાગ યોગ ગ્રૂપ</title>
   <style>
     * {
       margin: 0;
@@ -553,6 +553,123 @@
       margin: 0 auto 10px;
     }
 
+    /* BIRTHDAY POPUP */
+    #bdayOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    #bdayOverlay.show {
+      display: flex;
+    }
+
+    .bday-popup {
+      background: linear-gradient(135deg, #fff8e1, #fce4ec);
+      border-radius: 24px;
+      padding: 36px 30px;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      position: relative;
+      animation: popIn 0.5s ease;
+      margin: auto;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .bday-popup h2 {
+      font-size: 1.8rem;
+      color: #7b6fa0;
+      margin-bottom: 6px;
+    }
+
+    .bday-popup .bday-sub {
+      font-size: 1rem;
+      color: #e91e8c;
+      margin-bottom: 24px;
+      font-weight: bold;
+    }
+
+    .bday-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .bday-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px 20px;
+      min-width: 130px;
+      box-shadow: 0 4px 14px rgba(123,111,160,0.2);
+      border-top: 4px solid #e91e8c;
+    }
+
+    .bday-card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #f48fb1;
+      margin-bottom: 10px;
+    }
+
+    .bday-card h3 {
+      font-size: 0.9rem;
+      color: #5e5280;
+      margin-bottom: 4px;
+    }
+
+    .bday-card .bday-age {
+      font-size: 0.78rem;
+      color: #e91e8c;
+      font-weight: bold;
+    }
+
+    .bday-close {
+      background: #7b6fa0;
+      color: #fff;
+      border: none;
+      padding: 10px 30px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .confetti {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      pointer-events: none;
+      overflow: hidden;
+      height: 100%;
+      border-radius: 24px;
+    }
+
+    .confetti span {
+      position: absolute;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(500px) rotate(360deg); opacity: 0; }
+    }
+
     /* RESPONSIVE */
     @media (max-width: 768px) {
       nav {
@@ -593,8 +710,20 @@
 
 <body>
 
+  <!-- BIRTHDAY POPUP -->
+  <div id="bdayOverlay">
+    <div class="bday-popup">
+      <div class="confetti" id="confetti"></div>
+      <div style="font-size:3rem">🎂🎉🎊</div>
+      <h2>જન્મ દિવસની શુભકામનાઓ!</h2>
+      <div class="bday-sub">આજે આ સભ્યોનો જન્મ દિવસ છે 🎈</div>
+      <div class="bday-cards" id="bdayCards"></div>
+      <button class="bday-close" onclick="document.getElementById('bdayOverlay').classList.remove('show')">આભાર 🙏</button>
+    </div>
+  </div>
+
   <nav>
-    <div class="logo">🧘 સરદાર બાગ</div>
+    <div class="logo">🧘 સરદાર બાગ યોગ ગ્રૂપ</div>
     <ul class="nav-links" id="navLinks">
       <li><a href="#home">મુખ્ય પૃષ્ઠ</a></li>
       <li><a href="#about">અમારા વિશે</a></li>
@@ -662,6 +791,16 @@
           <h4>અનુલોમ વિલોમ</h4>
           <p>નાકના બંને નસ દ્વારા વારાફરતી શ્વાસ લેવાથી મન અને શરીરનું સંતુલન જળવાય છે.</p>
         </div>
+        <div class="exercise-card">
+          <div class="ex-icon">🔥</div>
+          <h4>ભસ્ત્રિકા પ્રાણાયામ</h4>
+          <p>ઝડપી અને જોરદાર શ્વાસ લેવા-છોડવાથી ફેફસાં મજબૂત બને છે, શરીરમાં ઓક્સિજન વધે છે અને ઊર્જા મળે છે.</p>
+        </div>
+        <div class="exercise-card">
+          <div class="ex-icon">🥁</div>
+          <h4>ઢોલક તાળી</h4>
+          <p>ઢોલકના તાલ પ્રમાણે તાળી વગાડવાથી શરીરના એક્યુપ્રેશર પોઈન્ટ સક્રિય થાય છે, મન પ્રફુલ્લિત બને છે અને સકારાત્મક ઊર્જા વધે છે.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -670,19 +809,19 @@
   <section id="gallery">
     <h2>ગેલેરી</h2>
     <div class="gallery-grid">
-      <div class="gallery-item"><img src="gallary/1.jpg" alt="gallery 1" /></div>
-      <div class="gallery-item"><img src="gallary/2.jpg" alt="gallery 2" /></div>
-      <div class="gallery-item"><img src="gallary/3.jpg" alt="gallery 3" /></div>
-      <div class="gallery-item"><img src="gallary/4.jpg" alt="gallery 4" /></div>
-      <div class="gallery-item"><img src="gallary/5.jpg" alt="gallery 5" /></div>
-      <div class="gallery-item"><img src="gallary/6.jpg" alt="gallery 6" /></div>
-      <div class="gallery-item"><img src="gallary/7.jpg" alt="gallery 7" /></div>
-      <div class="gallery-item"><img src="gallary/8.jpg" alt="gallery 8" /></div>
-      <div class="gallery-item"><img src="gallary/9.jpg" alt="gallery 9" /></div>
-      <div class="gallery-item"><img src="gallary/10.jpg" alt="gallery 10" /></div>
-      <div class="gallery-item"><img src="gallary/11.jpg" alt="gallery 11" /></div>
-      <div class="gallery-item"><img src="gallary/12.jpg" alt="gallery 12" /></div>
-      <div class="gallery-item"><img src="gallary/13.jpg" alt="gallery 13" /></div>
+      <div class="gallery-item"><img src="gallary/1.jpg" alt="gallery 1" width="150px" height="150px" /></div>
+      <div class="gallery-item"><img src="gallary/2.jpg" alt="gallery 2" width="150px" height="150px" /></div>
+      <div class="gallery-item"><img src="gallary/3.jpg" alt="gallery 3" width="150px" height="150px" /></div>
+      <div class="gallery-item"><img src="gallary/4.jpg" alt="gallery 4" width="150px" height="150px" /></div>
+      <div class="gallery-item"><img src="gallary/5.jpg" alt="gallery 5" width="150px" height="150px" /></div>
+      <div class="gallery-item"><img src="gallary/6.jpg" alt="gallery 6" width="150px" height="150px" /></div>
+      <div class="gallery-item"><img src="gallary/7.jpg" alt="gallery 7" width="150px" height="150px" /></div>
+      <div class="gallery-item"><img src="gallary/8.jpg" alt="gallery 8" width="150px" height="150px" /></div>
+      <div class="gallery-item"><img src="gallary/9.jpg" alt="gallery 9" width="150px" height="150px" /></div>
+      <div class="gallery-item"><img src="gallary/10.jpg" alt="gallery 10" width="150px" height="150px" /></div>
+      <div class="gallery-item"><img src="gallary/11.jpg" alt="gallery 11" width="150px" height="150px" /></div>
+      <div class="gallery-item"><img src="gallary/12.jpg" alt="gallery 12" width="150px" height="150px" /></div>
+      <div class="gallery-item"><img src="gallary/13.jpg" alt="gallery 13" width="150px" height="150px" /></div>
     </div>
   </section>
 
@@ -769,6 +908,69 @@
       alert('આભાર! અમે ટૂંક સમયમાં તમારો સંપર્ક કરીશું. 🙏');
       e.target.reset();
     }
+
+    // BIRTHDAY CHECK
+    const guMonths = {
+      'જાન્યુઆરી':1,'ફેબ્રુઆરી':2,'માર્ચ':3,'એપ્રિલ':4,'મે':5,'જૂન':6,
+      'જુલાઈ':7,'ઓગસ્ટ':8,'સપ્ટેમ્બર':9,'ઓક્ટોબર':10,'ઓક્ટો':10,
+      'નવેમ્બર':11,'ડિસેમ્બર':12,
+      'jan':1,'feb':2,'mar':3,'apr':4,'may':5,'jun':6,
+      'jul':7,'aug':8,'sep':9,'oct':10,'nov':11,'dec':12
+    };
+
+    function parseDob(dob) {
+      if (!dob) return null;
+      // Try DD-MonthName-YYYY or D MonthName YYYY
+      const parts = dob.split(/[-\s]+/);
+      if (parts.length < 2) return null;
+      let day, month;
+      // parts[0]=day, parts[1]=month-name, OR parts[0]=day, parts[1]=month-name
+      day = parseInt(parts[0]);
+      const mKey = parts[1].toLowerCase();
+      month = guMonths[parts[1]] || guMonths[mKey];
+      if (!day || !month) return null;
+      return { day, month };
+    }
+
+    function checkBirthdays() {
+      const today = new Date();
+      const todayDay = today.getDate();
+      const todayMonth = today.getMonth() + 1;
+
+      const bday = members.filter(m => {
+        const d = parseDob(m.dob);
+        return d && d.day === todayDay && d.month === todayMonth;
+      });
+
+      if (bday.length === 0) return;
+
+      const cards = document.getElementById('bdayCards');
+      cards.innerHTML = bday.map(m => {
+        const d = parseDob(m.dob);
+        const age = d ? today.getFullYear() - parseInt(m.dob.split(/[-\s]+/).pop()) : '';
+        return `
+          <div class="bday-card">
+            <img src="members/${m.photo}" alt="${m.name}" onerror="this.src='members.jpg'" />
+            <h3>${m.name}</h3>
+            ${age > 0 ? `<div class="bday-age">${age} વર્ષ 🎂</div>` : ''}
+          </div>`;
+      }).join('');
+
+      // confetti
+      const confetti = document.getElementById('confetti');
+      const colors = ['#f48fb1','#7b6fa0','#ffcc80','#a5d6a7','#80deea','#fff176'];
+      confetti.innerHTML = Array.from({length: 30}, (_, i) => {
+        const c = colors[i % colors.length];
+        const left = Math.random() * 100;
+        const dur = 2 + Math.random() * 3;
+        const delay = Math.random() * 3;
+        return `<span style="left:${left}%;background:${c};animation-duration:${dur}s;animation-delay:${delay}s"></span>`;
+      }).join('');
+
+      document.getElementById('bdayOverlay').classList.add('show');
+    }
+
+    checkBirthdays();
   </script>
 
 </body>
