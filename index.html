@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="gu">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>સરદાર બાગ</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 40px;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      color: #7b6fa0;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    body {
+      font-family: 'Noto Sans Gujarati', 'Arial Unicode MS', sans-serif;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #555;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #7b6fa0;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 2px;
+      background: #7b6fa0;
+      transition: 0.3s;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 90px 40px 60px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* HOME */
+    #home {
+      background: linear-gradient(135deg, #7b6fa0 0%, #5e5280 50%, #3d3660 100%);
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #home::before {
+      content: '🧘 🌿 🧘\A🌸 ☀️ 🌸\A🧘 🌿 🧘';
+      white-space: pre;
+      position: absolute;
+      font-size: 4rem;
+      opacity: 0.12;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      line-height: 1.6;
+      letter-spacing: 1rem;
+    }
+
+    #home h1 {
+      font-size: 3rem;
+      color: #fff;
+      margin-bottom: 16px;
+      position: relative;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    #home p {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 520px;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    #home .members-section h2 {
+      color: #fff;
+    }
+
+    .btn {
+      background: #7b6fa0;
+      color: #fff;
+      padding: 12px 32px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #5e5280;
+    }
+
+    /* ABOUT */
+    #about {
+      background: linear-gradient(160deg, #e8f5e9 0%, #c8e6c9 40%, #dcedc8 100%);
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #about::before {
+      content: '🌸';
+      position: absolute;
+      font-size: 20rem;
+      opacity: 0.15;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    #about h2 {
+      font-size: 2.2rem;
+      color: #7b6fa0;
+      margin-bottom: 16px;
+    }
+
+    #about p {
+      max-width: 600px;
+      color: #666;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .about-img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c5b8e8, #a5d6a7);
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    /* CLASSES */
+    #classes {
+      background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 50%, #ffe082 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #classes::before {
+      content: '🧘';
+      position: absolute;
+      font-size: 22rem;
+      opacity: 0.1;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    #classes h2 {
+      font-size: 2.2rem;
+      color: #7b6fa0;
+      margin-bottom: 40px;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px 24px;
+      width: 220px;
+      box-shadow: 0 4px 20px rgba(123, 111, 160, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      color: #7b6fa0;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #888;
+    }
+
+    /* EXERCISE */
+    .exercise-section {
+      margin-top: 50px;
+      width: 100%;
+    }
+
+    .exercise-section h3 {
+      font-size: 1.6rem;
+      color: #7b6fa0;
+      margin-bottom: 28px;
+    }
+
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .exercise-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(123, 111, 160, 0.15);
+      transition: transform 0.3s;
+      border-top: 4px solid #7b6fa0;
+    }
+
+    .exercise-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .ex-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .exercise-card h4 {
+      color: #5e5280;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .exercise-card p {
+      font-size: 0.82rem;
+      color: #888;
+      line-height: 1.6;
+    }
+
+    /* GALLERY */
+    #gallery {
+      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 50%, #90caf9 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #gallery::before {
+      content: '🌿';
+      position: absolute;
+      font-size: 22rem;
+      opacity: 0.12;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    #gallery h2 {
+      font-size: 2.2rem;
+      color: #7b6fa0;
+      margin-bottom: 40px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #fff;
+    }
+
+    .g1 {
+      background: linear-gradient(135deg, #c5b8e8, #9c7ec0);
+    }
+
+    .g2 {
+      background: linear-gradient(135deg, #a5d6a7, #4caf50);
+    }
+
+    .g3 {
+      background: linear-gradient(135deg, #ffcc80, #ff9800);
+    }
+
+    .g4 {
+      background: linear-gradient(135deg, #f48fb1, #e91e8c);
+    }
+
+    .g5 {
+      background: linear-gradient(135deg, #80deea, #00acc1);
+    }
+
+    .g6 {
+      background: linear-gradient(135deg, #bcaaa4, #795548);
+    }
+
+    /* CONTACT */
+    #contact {
+      background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #f48fb1 100%);
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #contact::before {
+      content: '🙏';
+      position: absolute;
+      font-size: 22rem;
+      opacity: 0.12;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .contact-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px 40px;
+      max-width: 400px;
+      box-shadow: 0 8px 30px rgba(123, 111, 160, 0.2);
+      position: relative;
+    }
+
+    .contact-box img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #c5b8e8;
+      margin-bottom: 16px;
+    }
+
+    .contact-box h3 {
+      font-size: 1.3rem;
+      color: #5e5280;
+      margin-bottom: 18px;
+    }
+
+    .contact-detail {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .contact-detail span {
+      color: #7b6fa0;
+      font-weight: bold;
+    }
+
+    .contact-detail a {
+      color: #7b6fa0;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .contact-detail a:hover {
+      text-decoration: underline;
+    }
+
+    #contact h2 {
+      font-size: 2.2rem;
+      color: #7b6fa0;
+      margin-bottom: 30px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    input,
+    textarea {
+      padding: 12px 16px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      transition: border 0.3s;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #7b6fa0;
+    }
+
+    textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    form .btn {
+      align-self: center;
+      border: none;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #7b6fa0;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+
+    /* MEMBERS */
+    .members-section {
+      margin-top: 50px;
+      width: 100%;
+    }
+
+    .members-section h2 {
+      font-size: 1.8rem;
+      color: #7b6fa0;
+      margin-bottom: 28px;
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .member-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(123, 111, 160, 0.12);
+      transition: transform 0.3s;
+    }
+
+    .member-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .member-card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #c5b8e8;
+      margin-bottom: 12px;
+    }
+
+    .member-card h3 {
+      font-size: 0.95rem;
+      color: #5e5280;
+      margin-bottom: 6px;
+    }
+
+    .member-card .info {
+      font-size: 0.75rem;
+      color: #888;
+      margin-bottom: 3px;
+      line-height: 1.5;
+    }
+
+    .member-card .info span {
+      color: #7b6fa0;
+      font-weight: bold;
+    }
+
+    .member-card .num {
+      font-size: 0.7rem;
+      color: #fff;
+      background: #7b6fa0;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav {
+        padding: 16px 20px;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 16px;
+        position: absolute;
+        top: 62px;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        padding: 20px 40px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      #home h1 {
+        font-size: 2rem;
+      }
+
+      section {
+        padding: 90px 20px 50px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">🧘 સરદાર બાગ</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">મુખ્ય પૃષ્ઠ</a></li>
+      <li><a href="#about">અમારા વિશે</a></li>
+      <li><a href="#classes">કસરતો</a></li>
+      <li><a href="#gallery">ગેલેરી</a></li>
+      <li><a href="#contact">સંપર્ક</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home">
+    <h1>તમારી આંતરિક શાંતિ શોધો</h1>
+    <p>યોગની પ્રાચીન પ્રથા દ્વારા તમારા શરીર અને મનને રૂપાંતરિત કરો. આજે જ તમારી યાત્રા શરૂ કરો.</p>
+    <a href="#classes" class="btn">કસરતો જુઓ</a>
+
+    <div class="members-section">
+      <h2>અમારા સભ્યો</h2>
+      <div class="members-grid" id="membersGrid">સભ્યો લોડ થઈ રહ્યા છે...</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-img">🌸</div>
+    <h2>અમારા વિશે</h2>
+    <p>અમે પ્રમાણિત યોગ પ્રશિક્ષકોની એક ઉત્સાહી ટીમ છીએ જે તમને સંતુલન, સુગમતા અને માઇન્ડફુલનેસ પ્રાપ્ત કરવામાં મદદ કરવા
+      માટે સમર્પિત છે. તમે નવા શીખનાર હો કે અનુભવી અભ્યાસી, અમારો સ્ટુડિયો દરેકનું સ્વાગત કરે છે.</p>
+  </section>
+
+  <!-- CLASSES -->
+  <section id="classes">
+    <div class="exercise-section">
+      <h3>કસરતો</h3>
+      <div class="exercise-grid">
+        <div class="exercise-card">
+          <div class="ex-icon">👏</div>
+          <h4>તાળી કસરત</h4>
+          <p>હાથની તાળી વગાડવાથી શરીરના એક્યુપ્રેશર પોઈન્ટ સક્રિય થાય છે અને રક્ત પરિભ્રમણ સુધરે છે.</p>
+        </div>
+        <div class="exercise-card">
+          <div class="ex-icon">🕉️</div>
+          <h4>ઓમકાર</h4>
+          <p>ૐ નો ઉચ્ચાર મન અને આત્માને શાંત કરે છે, શ્વાસ નિયંત્રણ સુધારે છે અને ધ્યાન ઊંડું બને છે.</p>
+        </div>
+        <div class="exercise-card">
+          <div class="ex-icon">🐝</div>
+          <h4>ભ્રામરી પ્રાણાયામ</h4>
+          <p>મધમાખીના ગણગણાટ જેવો અવાજ કરવાથી મન શાંત થાય છે અને ચિંતા દૂર થાય છે.</p>
+        </div>
+        <div class="exercise-card">
+          <div class="ex-icon">😄</div>
+          <h4>હાસ્ય કસરત</h4>
+          <p>મુક્ત હાસ્ય શ્વાસ સુધારે છે, તણાવ ઘટાડે છે અને શરીરમાં સકારાત્મક ઊર્જા ફેલાવે છે.</p>
+        </div>
+        <div class="exercise-card">
+          <div class="ex-icon">👁️</div>
+          <h4>આંખની કસરત</h4>
+          <p>આંખ ફેરવવી, પલક મારવી અને દૂર-નજીક જોવાથી આંખની રોશની અને સ્વાસ્થ્ય જળવાય છે.</p>
+        </div>
+        <div class="exercise-card">
+          <div class="ex-icon">🌬️</div>
+          <h4>અનુલોમ વિલોમ</h4>
+          <p>નાકના બંને નસ દ્વારા વારાફરતી શ્વાસ લેવાથી મન અને શરીરનું સંતુલન જળવાય છે.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <h2>ગેલેરી</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="gallary/1.jpg" alt="gallery 1" /></div>
+      <div class="gallery-item"><img src="gallary/2.jpg" alt="gallery 2" /></div>
+      <div class="gallery-item"><img src="gallary/3.jpg" alt="gallery 3" /></div>
+      <div class="gallery-item"><img src="gallary/4.jpg" alt="gallery 4" /></div>
+      <div class="gallery-item"><img src="gallary/5.jpg" alt="gallery 5" /></div>
+      <div class="gallery-item"><img src="gallary/6.jpg" alt="gallery 6" /></div>
+      <div class="gallery-item"><img src="gallary/7.jpg" alt="gallery 7" /></div>
+      <div class="gallery-item"><img src="gallary/8.jpg" alt="gallery 8" /></div>
+      <div class="gallery-item"><img src="gallary/9.jpg" alt="gallery 9" /></div>
+      <div class="gallery-item"><img src="gallary/10.jpg" alt="gallery 10" /></div>
+      <div class="gallery-item"><img src="gallary/11.jpg" alt="gallery 11" /></div>
+      <div class="gallery-item"><img src="gallary/12.jpg" alt="gallery 12" /></div>
+      <div class="gallery-item"><img src="gallary/13.jpg" alt="gallery 13" /></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>સંપર્ક કરો</h2>
+    <div class="contact-box">
+      <img src="22.jpg" alt="બાબુલાલ બી પટેલ" onerror="this.src='members.jpg'" />
+      <h3>બાબુલાલ બી પટેલ</h3>
+      <div class="contact-detail"><span>📍 સરનામું:</span> લલીતા પાર્ક રાણીપ</div>
+      <div class="contact-detail"><span>🎂 જન્મ તારીખ:</span> 12-ડિસેમ્બર-1965</div>
+      <div class="contact-detail"><span>📞 મોબાઇલ:</span> <a href="tel:9824482418">9824482418</a></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© ૨૦૨૫ શાંતિ યોગ. સર્વ હક્કો સુરક્ષિત. 🧘 અને ❤️ સાથે બનાવેલ</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    // Close menu on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    const members = [
+      { id: 1, name: 'અમૃતભાઈ એ પટેલ', address: 'ઈ 503 શાંતિદીપ 2', dob: '1 જૂન 1953', mobile: '9773280759', photo: '1.jpg' },
+      { id: 2, name: 'અરૂણભાઈ જે સોની', address: '29 સિદ્ધિ બંગલો', dob: '28 ડિસેમ્બર 1960', mobile: '9601291820', photo: '2.jpg' },
+      { id: 3, name: 'અશોકભાઈ એસ પટેલ', address: '13, નંદન પાર્ક', dob: '30 ઓક્ટો 1966', mobile: '8200987597', photo: '3.jpg' },
+      { id: 4, name: 'કમલેશભાઈ ડી શાહ', address: 'B/304, સૂર્યદીપ રાણીપ', dob: '10-માર્ચ-1976', mobile: '9904001918', photo: '4.jpg' },
+      { id: 5, name: 'કાંતિલાલ એમ પટેલ', address: 'I/303 શુકન સીટી', dob: '14-ઓક્ટોબર-1968', mobile: '9925585094', photo: '5.jpg' },
+      { id: 6, name: 'કિસમતસિંહ ડી સોલંકી', address: 'આર્ય વિલા', dob: '', mobile: '8128199695', photo: '6.jpg' },
+      { id: 7, name: 'ગીરીશભાઈ એમ સોની', address: 'C2 501 શુકન સ્માઈલ સીટી', dob: '25-જાન્યુઆરી-1966', mobile: '9327046719', photo: '7.jpg' },
+      { id: 8, name: 'ઘનશ્યામભાઈ બી સોની', address: 'B/103, આશ્રય પ્લેટીના', dob: '13-નવેમ્બર-1973', mobile: '9377291701', photo: '8.jpg' },
+      { id: 9, name: 'ચંદ્રપ્રકાશ એમ બાંગડ', address: '81, ન્યુ રાજન રાણીપ', dob: '23-ઓગસ્ટ-1978', mobile: '9426826167', photo: '9.jpg' },
+      { id: 10, name: 'ત્રિભુવનભાઈ એમ પટેલ', address: '73, ઇન્દ્રલોક સોસાયટી', dob: '04-નવેમ્બર-1964', mobile: '9228312641', photo: '10.jpg' },
+      { id: 11, name: 'દાનાભાઈ એમ પ્રજાપતિ', address: 'A-104, સંસ્કૃતિ કાળીગામ', dob: '01-જૂન-1960', mobile: '9408228868', photo: '11.jpg' },
+      { id: 12, name: 'દિનેશભાઈ જી સોની', address: 'C/701, કલાસાગર હાઇટ્સ', dob: '25-માર્ચ-1963', mobile: '9413398258', photo: '12.jpg' },
+      { id: 13, name: 'દિનેશભાઈ જી પટેલ', address: '62, ગણેશકુંજ વિભાગ 1', dob: '01-જૂન-1966', mobile: '9427357838', photo: '13.jpg' },
+      { id: 14, name: 'દેવેન્દ્ર કુમાર જી મોદી', address: 'A/8,202 શુકન સ્માઈલ સીટી', dob: '10-જાન્યુઆરી-1973', mobile: '9724664251', photo: '14.jpg' },
+      { id: 15, name: 'નવીનભાઈ એમ સોની', address: 'નિર્ણય નગર સેક્ટર 2, પ્રતિક પાર્ક 34', dob: '17-મે-1963', mobile: '9427624416', photo: '15.jpg' },
+      { id: 16, name: 'પદમસિંહ કે રાજપૂત', address: 'N/302 આશ્રય 9', dob: '27-જૂન-1959', mobile: '8490840054', photo: '16.jpg' },
+      { id: 17, name: 'પરેશભાઈ આર પટેલ', address: 'A3/304 શુકન સ્માઈલ સીટી', dob: '5-ડિસેમ્બર-1987', mobile: '8160648723', photo: '17.jpg' },
+      { id: 18, name: 'પ્રવીણભાઈ બી સોની', address: 'A/404 મલય હિલ્સ', dob: '01-જૂન-1968', mobile: '9327424250', photo: '18.jpg' },
+      { id: 19, name: 'પવન કુમાર જે દાઘીચ', address: 'A/404 સહજ સેન્ચ્યુરી', dob: '21-જૂન-1963', mobile: '9824006922', photo: '19.jpg' },
+      { id: 20, name: 'પ્રહ્લાદભાઈ એન સેન', address: 'A/403 મલય હિલ્સ', dob: '18-એપ્રિલ-1973', mobile: '9824058060', photo: '20.jpg' },
+      { id: 21, name: 'બાબુભાઈ વી પટેલ', address: '16 નટરાજ સોસાયટી', dob: '1 જૂન 1962', mobile: '9427523040', photo: '21.jpg' },
+      { id: 22, name: 'બાબુલાલ બી પટેલ', address: 'લલીતા પાર્ક રાણીપ', dob: '12-ડિસેમ્બર-1965', mobile: '9824482418', photo: '22.jpg' },
+      { id: 23, name: 'બીપીન ભાઈ આર સોની', address: 'C-4,203 શુકન સ્માઈલ સીટી', dob: '17-ઓક્ટોબર-1970', mobile: '9825032806', photo: '23.jpg' },
+      { id: 24, name: 'ભુપતસિંહ એમ રાઠોડ', address: 'A5, અયોધ્યા નગરી એનેક્ષ', dob: '01-એપ્રિલ-1957', mobile: '9426629426', photo: '24.jpg' },
+      { id: 25, name: 'મહેન્દ્રસિંહ આર ચૌહાણ', address: 'M 1/203 આશ્રય 10', dob: '06-Feb-1974', mobile: '7600103642', photo: '25.jpg' },
+      { id: 26, name: 'મહેશભાઈ જી પટેલ', address: '88, શિવ દર્શન સોસાયટી', dob: '31-ઓક્ટોબર-1983', mobile: '9998338081', photo: '26.jpg' },
+      { id: 27, name: 'મિતેશભાઈ એચ સોની', address: '18, પંચવટી બંગલોઝ', dob: '08-માર્ચ-1982', mobile: '9898502150', photo: '27.jpg' },
+      { id: 28, name: 'મુકેશભાઈ બી રામી', address: 'B/301 સન રિયલ હોમ્સ', dob: '14-સપ્ટેમ્બર-1966', mobile: '9426744493', photo: '28.jpg' },
+      { id: 29, name: 'રમેશભાઈ કે ભાવસાર', address: '1, ભગીરથ પાર્ક સોસાયટી', dob: '25-ઓગસ્ટ-1959', mobile: '9974611352', photo: '29.jpg' },
+      { id: 30, name: 'રાજુભાઈ જી પંચાલ', address: 'D/402 રત્નદીપ એવન્યુ', dob: '20-સપ્ટેમ્બર-1966', mobile: '9427589300', photo: '30.jpg' },
+      { id: 31, name: 'રોહિતભાઈ વી દરજી', address: 'L/304 આશ્રય 9', dob: '26-જુલાઈ-1955', mobile: '9879089904', photo: '31.jpg' },
+      { id: 32, name: 'સંજયભાઈ બી બ્રહ્મભટ્ટ', address: 'હરિસિદ્ધ પાર્ક રાણીપ', dob: '21-જૂન-1967', mobile: '9879198240', photo: '32.jpg' },
+      { id: 33, name: 'સંજયભાઈ બી પંચાલ', address: 'અજીતનાથ રાણીપ', dob: '31-ઓગસ્ટ-1993', mobile: '9106858257', photo: '33.jpg' },
+      { id: 34, name: 'સુભાષભાઈ પી સોની', address: 'D/304 કલાસાગર હાઇટ્સ', dob: '09-જૂન-1966', mobile: '9904413576', photo: '34.jpg' },
+      { id: 35, name: 'સુરેશભાઈ એસ સોની', address: 'નિર્ણય નગર સેક્ટર 7, AE 11', dob: '30-જાન્યુઆરી-1968', mobile: '9428800192', photo: '35.jpg' }
+    ];
+
+    const grid = document.getElementById('membersGrid');
+    grid.innerHTML = members.map(m => `
+      <div class="member-card">
+        <div class="num">${m.id}</div>
+        <img src="members/${m.photo}" alt="${m.name}" onerror="this.src='members.jpg'" />
+        <h3>${m.name}</h3>
+        <div class="info">📍 ${m.address}</div>
+        ${m.dob ? `<div class="info">🎂 ${m.dob}</div>` : ''}
+        <div class="info">📞 <span>${m.mobile}</span></div>
+      </div>
+    `).join('');
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert('આભાર! અમે ટૂંક સમયમાં તમારો સંપર્ક કરીશું. 🙏');
+      e.target.reset();
+    }
+  </script>
+
+</body>
+
+</html>
